@@ -1,0 +1,25 @@
+LUMIÈRE — SITE ESTÁTICO
+========================
+
+Conteúdo
+  index.html          página completa (HTML + CSS + JS embutidos)
+  assets/images/      fotos em WebP (2 tamanhos cada)
+  assets/icons/       ícones e selo em PNG com fundo transparente
+
+Como publicar
+  Envie TODO o conteúdo desta pasta (index.html + pasta assets) para a
+  raiz do site na sua hospedagem (ex.: public_html/ na Hostinger/HostGator,
+  ou arraste a pasta no Netlify Drop / Vercel / GitHub Pages).
+  Mantenha a estrutura de pastas: os caminhos das imagens são relativos.
+
+Observações
+  - As fontes (Cormorant Garamond e Montserrat) vêm do Google Fonts;
+    é preciso internet para carregá-las.
+  - IMPORTANTE: o formulário "Agendar avaliação" valida os campos e mostra
+    a confirmação, mas NÃO envia os dados para lugar nenhum. Antes de
+    publicar, ligue-o a um serviço (Formspree, Netlify Forms, WhatsApp
+    via wa.me, e-mail ou sistema de agendamento) ou os pedidos se perdem.
+  - Confira endereço, telefone e demais dados de contato no rodapé.
+  - As imagens são ilustrativas e geradas por IA (aviso no rodapé).
+  - Ícones estão em PNG; para SVG vetorial, vetorize-os depois
+    (Vectorizer.ai, Illustrator Image Trace ou Figma).

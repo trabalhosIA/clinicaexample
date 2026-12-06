@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumière Aesthetic Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calma, premium, editorial: poucas cores, detalhe fino e muito ar
+   IDEA   o folheto impresso de uma clínica de luxo: papel off-white rosado, serifada fina, fotografia quente
+   PICTURE nicho em arco de travertino com vaso, ramo de oliveira e sérum sob sombras de folhas; recepção iluminada no banner
+   COLOUR off-white #F5F0EC, carvão #302A26, taupe #B9A18A (ação escurecida para contraste), bege #E7DCD4
+   TYPE   Cormorant Garamond (títulos, wordmark) + Montserrat (interface)
+   LAYOUT desktop: cena em tela cheia, texto em coluna estreita à esquerda; telefone: texto, depois cena 4:5 */
+:root{
+  --color-primary:#B9A18A;--color-primary-hover:#A88F78;--color-primary-active:#927A65;--color-primary-soft:#E7DCD4;
+  --color-secondary:#8C7868;--color-secondary-dark:#5C5149;--color-accent:#C7B39F;
+  --color-background:#F5F0EC;--color-background-alt:#EEE7E1;--color-surface:#FAF7F4;--color-surface-muted:#E8DFD8;
+  --color-border:#D8CDC4;--color-dark-overlay:#302720;
+  --color-text-primary:#302A26;--color-text-secondary:#625850;--color-text-muted:#8B8077;--color-text-on-dark:#F8F3EF;
+  --color-success:#58745D;--color-error:#A64B45;--color-warning:#A77B3F;--color-disabled:#D5CBC3;--color-focus:#806B59;
+  --cta:#7E6957;--cta-hover:#6E5B4B;--cta-active:#5C4C3F;
+  --font-display:"Cormorant Garamond","Bodoni Moda",Georgia,serif;
+  --font-body:"Montserrat","Inter",Arial,sans-serif;
+  --radius-sm:2px;--radius-md:4px;--radius-lg:8px;
+  --shadow-card:0 4px 16px rgba(64,48,37,.06);--shadow-panel:0 10px 30px rgba(64,48,37,.08);--shadow-focus:0 0 0 3px rgba(128,107,89,.22);
+  --t:220ms ease;--max:1440px;--gutter:42px;--section:64px;
+  color-scheme:light;
+}
+@media(max-width:1023px){:root{--gutter:28px;--section:52px}}
+@media(max-width:767px){:root{--gutter:20px;--section:44px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--color-background);color:var(--color-text-primary);font:400 14px/1.55 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;box-shadow:var(--shadow-focus)}
+.wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
+.eyebrow{font:600 11px/1.4 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 12px}
+.rule{width:56px;height:1px;background:var(--color-accent);border:0;margin:22px 0}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;text-wrap:balance}
+
+/* Buttons */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:12px 28px;border:1px solid transparent;border-radius:var(--radius-sm);font:600 11px/1.2 var(--font-body);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color var(--t),color var(--t),border-color var(--t)}
+.button--primary{background:var(--cta);color:var(--color-text-on-dark)}
+.button--primary:hover{background:var(--cta-hover)}
+.button--primary:active{background:var(--cta-active)}
+.button--secondary{background:rgba(250,247,244,.55);color:var(--color-text-primary);border-color:var(--color-primary)}
+.button--secondary:hover{background:var(--color-primary-soft);border-color:var(--color-secondary)}
+.button--light{background:var(--color-primary);color:var(--color-dark-overlay)}
+.button--light:hover{background:var(--color-accent)}
+.button--text{padding:0;min-height:44px;background:none;border:0;color:var(--color-text-secondary)}
+.button--text:hover{color:var(--color-text-primary)}
+.button[disabled]{background:var(--color-disabled);color:var(--color-text-muted);cursor:wait}
+.arrow{transition:transform var(--t)}
+.button:hover .arrow{transform:translateX(3px)}
+
+/* Header */
+.site-header{position:absolute;inset:0 0 auto;z-index:5}
+.site-header__bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+.site-header__logo{text-decoration:none;display:grid;justify-items:center;line-height:1}
+.site-header__logo b{font:400 32px/1 var(--font-display);letter-spacing:.16em;margin-right:-.16em}
+.site-header__logo small{font:500 9px/1 var(--font-body);letter-spacing:.24em;text-transform:uppercase;margin-top:6px;color:var(--color-text-secondary)}
+.site-header__nav ul{display:flex;gap:clamp(14px,2.4vw,36px);list-style:none;margin:0;padding:0}
+.site-header__nav a{display:inline-flex;align-items:center;min-height:44px;font:500 11px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--color-text-secondary);border-bottom:1px solid transparent;transition:color var(--t),border-color var(--t)}
+.site-header__nav a:hover,.site-header__nav-link--active{color:var(--color-text-primary)!important;border-bottom-color:var(--color-primary)!important}
+.site-header__menu{display:none;width:44px;height:44px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:rgba(250,247,244,.6);cursor:pointer;place-items:center}
+.site-header__menu span{display:block;width:18px;height:1px;background:var(--color-text-primary);box-shadow:0 -6px 0 var(--color-text-primary),0 6px 0 var(--color-text-primary)}
+@media(max-width:1023px){
+  .site-header__menu{display:grid}
+  .site-header__nav{position:absolute;top:100%;left:var(--gutter);right:var(--gutter);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-panel);padding:8px 20px;display:none}
+  .site-header__nav.is-open{display:block}
+  .site-header__nav ul{flex-direction:column;gap:0}
+  .site-header__nav li+li{border-top:1px solid var(--color-border)}
+  .site-header__nav a{width:100%;font-size:13px;min-height:48px}
+  .site-header__bar{position:relative}
+}
+@media(max-width:520px){.site-header__appointment{display:none}.site-header__logo b{font-size:27px}}
+
+/* Hero */
+.hero{position:relative;background:#EFE6DF;min-height:min(100svh,880px);display:grid;align-items:center}
+.hero__art{position:absolute;inset:0;overflow:hidden}
+.hero__art picture{display:block;height:100%}
+.hero__art img{width:100%;height:100%;object-fit:cover;object-position:78% 30%}
+.hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,240,236,.92) 0%,rgba(245,240,236,.7) 30%,rgba(245,240,236,0) 56%)}
+.hero__seal{position:absolute;right:max(3vw,24px);bottom:7%;width:132px;height:132px;display:none}
+.hero__seal svg{position:absolute;inset:0;width:100%;height:100%}
+.hero__seal img{position:absolute;inset:30px;width:72px;height:72px}
+@media(min-width:1200px){.hero__seal{display:block}}
+.hero__content{position:relative;z-index:1;padding-block:140px 90px;max-width:440px}
+.hero__title{font-size:clamp(46px,5.4vw,76px);line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#4A3E35}
+.hero__description{font-size:15px;color:var(--color-text-secondary);max-width:30ch;margin:0 0 30px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+@media(max-width:899px){
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero__art{order:2}
+  .hero__content{padding-block:120px 36px;max-width:560px}
+  .hero__art{position:relative;inset:auto;aspect-ratio:16/9;width:100%}
+  .hero__veil{display:none}
+}
+@media(max-width:599px){.hero__art{aspect-ratio:3/4}.hero__art img{object-position:50% 30%}}
+
+/* Treatments */
+.treatments{padding-block:var(--section);background:var(--color-surface)}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head .rule{margin:18px auto 0}
+.section-title{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:.08em;text-transform:uppercase}
+.treatment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:1023px){.treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){.treatment-grid{grid-template-columns:minmax(0,1fr)}}
+.treatment-card{background:var(--color-primary-soft);display:flex;flex-direction:column;border-radius:var(--radius-sm);overflow:hidden}
+.treatment-card__image{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover;background:var(--color-surface-muted)}
+.treatment-card__body{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;padding:28px 28px 16px;flex:1;align-content:start}
+.treatment-card__icon{width:34px;height:34px;margin-top:2px}
+.treatment-card__title{font-size:22px;line-height:1.15;letter-spacing:.1em;text-transform:uppercase}
+.treatment-card__text{grid-column:2;margin:6px 0 4px;color:var(--color-text-secondary);font-size:14px}
+.treatment-card__link{grid-column:2;justify-self:start}
+.treatment-card__more{grid-column:1/-1;border-top:1px solid var(--color-border);margin-top:8px;padding-top:14px}
+.treatment-card__more[hidden]{display:none}
+.treatment-card__more ul{list-style:none;margin:0 0 6px;padding:0}
+.treatment-card__more li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(140,120,104,.18);font-size:13px}
+.treatment-card__more li span:last-child{color:var(--color-text-secondary);white-space:nowrap}
+
+/* Clinic banner */
+.clinic-banner{position:relative;min-height:clamp(440px,42vw,600px);display:grid;align-items:center;color:var(--color-text-on-dark);background:#6F5B4C;overflow:hidden}
+.clinic-banner__art{position:absolute;inset:0}
+.clinic-banner__art img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.clinic-banner__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(48,39,32,.9) 0%,rgba(48,39,32,.72) 32%,rgba(48,39,32,.18) 62%,rgba(48,39,32,0) 80%)}
+.clinic-banner__content{position:relative;padding-block:64px;max-width:480px}
+.clinic-banner .eyebrow{color:#E7DCD4}
+.clinic-banner__title{font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:.03em;text-transform:uppercase}
+.clinic-banner__text{color:#E9DFD6;font-size:15px;max-width:36ch;margin:0 0 28px}
+.clinic-banner .rule{background:#C7B39F}
+@media(max-width:767px){.clinic-banner__shade{background:linear-gradient(180deg,rgba(48,39,32,.86),rgba(48,39,32,.7) 70%,rgba(48,39,32,.5))}}
+
+/* Credentials */
+.credentials{background:var(--color-primary-soft)}
+.credentials ul{list-style:none;margin:0 auto;padding:30px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.credential-item{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px}
+.credential-item+.credential-item{border-left:1px solid var(--color-accent)}
+.credential-item__icon{width:30px;height:30px;flex:none}
+.credential-item__label{font:500 11px/1.45 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-secondary)}
+@media(max-width:767px){
+  .credentials ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 0}
+  .credential-item{justify-content:flex-start;padding:16px 10px}
+  .credential-item+.credential-item{border-left:0}
+  .credential-item:nth-child(even){border-left:1px solid var(--color-accent);padding-left:18px}
+  .credential-item:nth-child(n+3){border-top:1px solid var(--color-accent)}
+  .credential-item{gap:12px}.credential-item__label{letter-spacing:.07em}
+}
+
+/* Journey */
+.journey{padding-block:var(--section);background:var(--color-background)}
+.journey__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.journey__image{width:100%;height:100%;min-height:360px;max-height:620px;object-fit:cover;border-radius:var(--radius-sm)}
+.journey__lead{color:var(--color-text-secondary);font-size:15px;max-width:44ch;margin:14px 0 28px}
+.journey__steps{display:grid;gap:0;list-style:none;margin:0;padding:0}
+.journey__steps li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 24px;border-top:1px solid var(--color-border);padding:18px 0}
+.journey__steps li:last-child{border-bottom:1px solid var(--color-border)}
+.journey__steps h3{font-size:22px;line-height:1.15}
+.journey__steps p{margin:0;color:var(--color-text-secondary)}
+.journey__steps em{grid-column:2;font-style:normal;font-size:12px;color:var(--color-secondary-dark);letter-spacing:.04em}
+@media(max-width:899px){.journey__grid{grid-template-columns:minmax(0,1fr)}.journey__image{min-height:0;aspect-ratio:3/2;height:auto}}
+@media(max-width:520px){.journey__steps li{grid-template-columns:minmax(0,1fr)}.journey__steps em{grid-column:1}}
+
+/* Footer */
+.site-footer{background:#3A322C;color:#E9DFD6;padding-block:56px 28px}
+.site-footer__grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:36px}
+.site-footer .site-header__logo{justify-items:start}
+.site-footer .site-header__logo small{color:#C7B39F}
+.site-footer h3{font:600 11px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#C7B39F;margin-bottom:12px}
+.site-footer p,.site-footer address{font-style:normal;margin:0;font-size:14px;line-height:1.8}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li a{display:inline-flex;min-height:32px;align-items:center;text-decoration:none}
+.site-footer li a:hover{color:#fff;text-decoration:underline}
+.site-footer__cta{margin-top:20px}
+.site-footer__base{border-top:1px solid rgba(199,179,159,.25);margin-top:44px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#BFB2A6}
+@media(max-width:899px){.site-footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.site-footer__grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Modal */
+.modal{border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--color-text-primary);padding:0;width:min(620px,100% - 32px);max-height:calc(100svh - 32px);box-shadow:var(--shadow-panel)}
+.modal::backdrop{background:rgba(48,39,32,.55)}
+.modal__inner{padding:34px clamp(20px,4vw,40px) 30px;position:relative}
+.modal__close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--color-text-secondary);font-size:26px;line-height:1;border-radius:var(--radius-sm)}
+.modal__close:hover{background:var(--color-primary-soft)}
+.modal__title{font-size:32px;line-height:1.1;margin:0 40px 6px 0}
+.modal__lead{color:var(--color-text-secondary);margin:0 0 22px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.field{display:grid;gap:6px;align-content:start}
+.field--full{grid-column:1/-1}
+.label{font:600 11px/1.3 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.input{width:100%;min-height:48px;padding:13px 14px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:#fff;color:var(--color-text-primary);font:400 16px/1.45 var(--font-body)}
+textarea.input{min-height:84px;resize:vertical}
+.input::placeholder{color:var(--color-text-muted)}
+.input:hover{border-color:var(--color-accent)}
+.input:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-color:var(--color-secondary);box-shadow:var(--shadow-focus)}
+.input[aria-invalid="true"]{border-color:var(--color-error)}
+.error{color:var(--color-error);font-size:12px;min-height:0}
+.error:empty{display:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.seg legend{padding:0;margin-bottom:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:#fff;font-size:13px;cursor:pointer;transition:background-color var(--t),border-color var(--t)}
+.seg input:checked+span{background:var(--color-primary-soft);border-color:var(--color-secondary);color:var(--color-text-primary)}
+.seg input:focus-visible+span{outline:2px solid var(--color-focus);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--color-text-secondary)}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--cta);flex:none}
+.form__foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:6px}
+.form__note{font-size:12px;color:var(--color-text-muted)}
+.success{text-align:center;padding:10px 0 4px}
+.success__mark{width:56px;height:56px;margin:0 auto 14px;color:var(--color-success)}
+.success dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;text-align:left;max-width:380px;margin:20px auto;padding:18px 20px;background:var(--color-background);border-radius:var(--radius-md);font-size:13px}
+.success dt{color:var(--color-text-muted)}
+.success dd{margin:0}
+@media(max-width:560px){
+  .form{grid-template-columns:minmax(0,1fr)}
+  .modal{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="site-header__logo" href="#inicio" aria-label="Lumière Aesthetic Clinic, início"><b>LUMIÈRE</b><small>Aesthetic Clinic</small></a>
+    <nav class="site-header__nav" id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio" class="site-header__nav-link--active" aria-current="page">Início</a></li>
+        <li><a href="#tratamentos">Tratamentos</a></li>
+        <li><a href="#clinica">A clínica</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="button button--secondary site-header__appointment" data-book type="button">Agendar consulta</button>
+      <button class="site-header__menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__art">
+    <picture>
+      <source media="(max-width:599px)" srcset="assets/images/lumiere-hero-mobile-768.webp" width="768" height="1024">
+      <img src="assets/images/lumiere-hero-desktop-1920.webp" srcset="assets/images/lumiere-hero-desktop-1200.webp 1200w, assets/images/lumiere-hero-desktop-1920.webp 1920w" sizes="100vw" width="1920" height="1088" fetchpriority="high" alt="Retrato de mulher com pele luminosa e natural, cabelo preso, sob luz suave e sombras de folhas de oliveira">
+    </picture>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__seal" aria-hidden="true">
+      <svg viewBox="0 0 140 140"><defs><path id="sealRing" d="M70,70 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text font-family="Montserrat,Arial,sans-serif" font-size="8.6" font-weight="500" letter-spacing="2.4" fill="#5C5149"><textPath href="#sealRing">ABORDAGEM CIENTÍFICA · BELEZA NATURAL ·</textPath></text></svg>
+      <img src="assets/icons/selo-lumiere.png" alt="" width="128" height="128">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero__content">
+      <p class="eyebrow">Cuidado avançado. Resultados naturais.</p>
+      <h1 class="hero__title" id="hero-title">Sua melhor versão, refinada.</h1>
+      <hr class="rule">
+      <p class="hero__description">Tratamentos estéticos personalizados para revelar sua beleza natural, com avaliação médica e tecnologia de ponta.</p>
+      <div class="hero__actions">
+        <button class="button button--primary" type="button" data-book>Agendar avaliação</button>
+        <a class="button button--text" href="#tratamentos">Ver tratamentos <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="treatments" id="tratamentos" aria-labelledby="t-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Tratamentos exclusivos</p>
+      <h2 class="section-title" id="t-title">Feitos para você</h2>
+      <hr class="rule">
+    </div>
+    <div class="treatment-grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="clinic-banner" id="clinica" aria-labelledby="c-title">
+  <div class="clinic-banner__art">
+    <img src="assets/images/lumiere-banner-recepcao-1440.webp" srcset="assets/images/lumiere-banner-recepcao-1440.webp 1440w, assets/images/lumiere-banner-recepcao-2560.webp 2560w" sizes="100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="Recepção da clínica com balcão curvo de mármore iluminado, estantes com produtos, poltronas claras e uma oliveira">
+  </div>
+  <div class="clinic-banner__shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="clinic-banner__content">
+      <p class="eyebrow">Beleza. Confiança. Você.</p>
+      <h2 class="clinic-banner__title" id="c-title">A confiança começa em você.</h2>
+      <hr class="rule">
+      <p class="clinic-banner__text">Um espaço sereno e reservado, pensado para que cada etapa do seu cuidado aconteça com calma, privacidade e atenção individual.</p>
+      <button class="button button--light" type="button" data-book>Agende sua consulta <span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="credentials" aria-label="Nossos diferenciais">
+  <ul class="wrap" id="creds"></ul>
+</section>
+
+<section class="journey" id="como-funciona" aria-labelledby="j-title">
+  <div class="wrap journey__grid">
+    <img class="journey__image" src="assets/images/lumiere-consulta-1200.webp" srcset="assets/images/lumiere-consulta-720.webp 720w, assets/images/lumiere-consulta-1200.webp 1200w" sizes="(min-width:900px) 48vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Especialista mostra um plano de tratamento em um tablet para uma cliente, em consultório claro com plantas">
+    <div class="journey__body">
+      <p class="eyebrow">Como funciona</p>
+      <h2 class="section-title" id="j-title">Seu cuidado, passo a passo</h2>
+      <p class="journey__lead">Antes de qualquer procedimento, entendemos sua pele, sua rotina e o que você deseja. Só então indicamos um plano.</p>
+      <ol class="journey__steps">
+        <li><h3>Avaliação</h3><p>Consulta com especialista, análise de pele e conversa sobre seus objetivos e histórico.</p><em>Cerca de 45 minutos</em></li>
+        <li><h3>Plano personalizado</h3><p>Protocolo com tratamentos, número de sessões e cuidados em casa, explicado com clareza.</p><em>Entregue na própria consulta</em></li>
+        <li><h3>Acompanhamento</h3><p>Retornos programados para ajustar o plano conforme a resposta da sua pele e do seu corpo.</p><em>Contato direto com a equipe</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="contato">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="site-header__logo" href="#inicio" aria-label="Lumière Aesthetic Clinic, voltar ao início"><b>LUMIÈRE</b><small>Aesthetic Clinic</small></a>
+        <button class="button button--light site-footer__cta" type="button" data-book>Agendar avaliação</button>
+      </div>
+      <div><h3>Visite</h3><address>Rua das Acácias, 120<br>Jardins, São Paulo – SP<br>01400-000</address></div>
+      <div><h3>Fale conosco</h3><p>Telefone: (11) 3000-0000<br>WhatsApp: (11) 90000-0000<br>contato@lumiere.exemplo</p></div>
+      <div><h3>Horários</h3><p>Seg. a sex.: 9h às 20h<br>Sábado: 9h às 14h<br>Domingo: fechado</p></div>
+    </div>
+    <div class="site-footer__base">
+      <span>© 2026 Lumière Aesthetic Clinic. Resultados variam de pessoa para pessoa.</span>
+      <span>Endereço, contatos e horários são exemplos. Imagens ilustrativas geradas por IA.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="book" aria-labelledby="m-title">
+  <div class="modal__inner">
+    <button class="modal__close" type="button" id="close" aria-label="Fechar">×</button>
+    <div id="formView">
+      <h2 class="modal__title" id="m-title">Agende sua avaliação</h2>
+      <p class="modal__lead">Escolha o tratamento e o melhor período. Nossa equipe retorna para confirmar o horário.</p>
+      <form class="form" id="form" novalidate>
+        <div class="field field--full"><label class="label" for="f-nome">Nome completo</label><input class="input" id="f-nome" name="nome" autocomplete="name" aria-describedby="e-nome"><span class="error" id="e-nome"></span></div>
+        <div class="field"><label class="label" for="f-tel">Telefone / WhatsApp</label><input class="input" id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" aria-describedby="e-tel"><span class="error" id="e-tel"></span></div>
+        <div class="field"><label class="label" for="f-email">E-mail</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="error" id="e-email"></span></div>
+        <div class="field"><label class="label" for="f-trat">Tratamento</label><select class="input" id="f-trat" name="trat" aria-describedby="e-trat"><option value="">Selecione</option></select><span class="error" id="e-trat"></span></div>
+        <div class="field"><label class="label" for="f-data">Data preferida</label><input class="input" id="f-data" name="data" type="date" aria-describedby="e-data"><span class="error" id="e-data"></span></div>
+        <fieldset class="seg field--full"><legend class="label">Período</legend>
+          <label><input type="radio" name="periodo" value="Manhã" checked><span>Manhã</span></label>
+          <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+          <label><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
+        </fieldset>
+        <div class="field field--full"><label class="label" for="f-msg">Observações (opcional)</label><textarea class="input" id="f-msg" name="msg" placeholder="Conte o que você gostaria de tratar"></textarea></div>
+        <div class="field field--full"><label class="check"><input type="checkbox" id="f-ok" aria-describedby="e-ok"><span>Concordo em ser contatada(o) pela clínica sobre este agendamento.</span></label><span class="error" id="e-ok"></span></div>
+        <div class="form__foot"><span class="form__note">Demonstração: nenhum dado é enviado.</span><button class="button button--primary" type="submit" id="send">Solicitar agendamento</button></div>
+      </form>
+    </div>
+    <div id="okView" class="success" hidden tabindex="-1">
+      <svg class="success__mark" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="M17 29l7 7 15-16"/></svg>
+      <h2 class="modal__title" style="margin:0">Pedido recebido</h2>
+      <p class="modal__lead" style="margin-top:8px">Este é o resumo da solicitação. Em uma clínica real, a equipe confirmaria o horário por telefone.</p>
+      <dl id="summary"></dl>
+      <button class="button button--secondary" type="button" id="again">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+
+const T=[
+  {id:'skin',name:'Pele',text:'Tratamentos avançados para renovar, restaurar e revitalizar a pele.',items:[['Peeling químico','45 min'],['Microagulhamento','60 min'],['Laser de rejuvenescimento','40 min']],icon:'pele',alt:'Profissional de luvas aplica aparelho de rejuvenescimento no rosto de uma mulher de olhos fechados'},
+  {id:'facial',name:'Facial',text:'Protocolos que limpam em profundidade, hidratam e realçam o viço.',items:[['Limpeza de pele profunda','75 min'],['Hidratação intensiva','50 min'],['Drenagem facial','40 min']],icon:'facial',alt:'Mulher relaxada com faixa de toalha recebe máscara facial aplicada com pincel'},
+  {id:'body',name:'Corporal',text:'Esculpir, tonificar e contornar com tecnologia de ponta.',items:[['Radiofrequência','50 min'],['Criolipólise','60 min'],['Drenagem linfática','60 min']],icon:'corporal',alt:'Mãos de profissional aplicam aparelho de radiofrequência na região do abdômen'}
+];
+
+const grid=document.getElementById('grid');
+grid.innerHTML=T.map(t=>`<article class="treatment-card">
+  <img class="treatment-card__image" src="assets/images/lumiere-card-${t.icon}-1200.webp" srcset="assets/images/lumiere-card-${t.icon}-720.webp 720w, assets/images/lumiere-card-${t.icon}-1200.webp 1200w" sizes="(min-width:1024px) 31vw, (min-width:640px) 46vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="${t.alt}">
+  <div class="treatment-card__body">
+    <img class="treatment-card__icon" src="assets/icons/icon-${t.icon}.png" alt="" width="34" height="34">
+    <h3 class="treatment-card__title">${t.name}</h3>
+    <p class="treatment-card__text">${t.text}</p>
+    <button class="button button--text treatment-card__link" type="button" aria-expanded="false" aria-controls="more-${t.id}">Descobrir <span class="arrow" aria-hidden="true">→</span></button>
+    <div class="treatment-card__more" id="more-${t.id}" hidden>
+      <ul>${t.items.map(i=>`<li><span>${i[0]}</span><span>${i[1]}</span></li>`).join('')}</ul>
+      <button class="button button--text" type="button" data-book="${t.items[0][0]}" data-group="${t.name}">Agendar ${t.name.toLowerCase()} <span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</article>`).join('');
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.treatment-card__link');if(!b)return;
+  const p=document.getElementById(b.getAttribute('aria-controls'));
+  const open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',String(!open));p.hidden=open;
+  b.firstChild.textContent=open?'Descobrir ':'Fechar ';
+});
+
+const CRED=[['Profissionais certificados','certificado'],['Tecnologia avançada','tecnologia'],['Cuidado personalizado','personalizado'],['Resultados naturais','natural']];
+document.getElementById('creds').innerHTML=CRED.map(c=>`<li class="credential-item"><img class="credential-item__icon" src="assets/icons/icon-${c[1]}.png" alt="" width="30" height="30"><span class="credential-item__label">${c[0]}</span></li>`).join('');
+
+
+/* menu */
+const nav=document.getElementById('nav'),mb=document.querySelector('.site-header__menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('is-open');mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('is-open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');}
+  const a=e.target.closest('a');if(a){nav.querySelectorAll('a').forEach(x=>{x.classList.remove('site-header__nav-link--active');x.removeAttribute('aria-current');});a.classList.add('site-header__nav-link--active');a.setAttribute('aria-current','page');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){nav.classList.remove('is-open');mb.setAttribute('aria-expanded','false');mb.focus();}});
+
+/* booking */
+const dlg=document.getElementById('book'),form=document.getElementById('form'),sel=document.getElementById('f-trat');
+sel.insertAdjacentHTML('beforeend',T.map(t=>`<optgroup label="${t.name}">${t.items.map(i=>`<option>${i[0]}</option>`).join('')}</optgroup>`).join('')+'<option>Ainda não sei, quero uma avaliação</option>');
+const pad=n=>String(n).padStart(2,'0');
+const d0=new Date();d0.setDate(d0.getDate()+1);
+const minDate=`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`;
+const dateIn=document.getElementById('f-data');dateIn.min=minDate;
+let opener=null;
+const openBook=(btn)=>{opener=btn;document.getElementById('formView').hidden=false;document.getElementById('okView').hidden=true;
+  if(btn&&btn.dataset.book)sel.value=btn.dataset.book;
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  document.getElementById('f-nome').focus();};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){e.preventDefault();openBook(b);}});
+const closeBook=()=>{dlg.close();};
+document.getElementById('close').addEventListener('click',closeBook);
+document.getElementById('again').addEventListener('click',closeBook);
+dlg.addEventListener('close',()=>{if(opener)opener.focus();});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeBook();});
+const setErr=(id,msg)=>{const el=document.getElementById('f-'+id),er=document.getElementById('e-'+id);er.textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');return !msg;};
+const checks={
+  nome:v=>v.trim().length<3?'Informe seu nome completo.':'',
+  tel:v=>v.replace(/\D/g,'').length<10?'Informe um telefone com DDD.':'',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?'':'Informe um e-mail válido.',
+  trat:v=>v?'':'Selecione um tratamento.',
+  data:v=>!v?'Escolha uma data.':(v<minDate?'Escolha uma data a partir de amanhã.':(new Date(v+'T12:00').getDay()===0?'Não atendemos aos domingos.':''))
+};
+Object.keys(checks).forEach(k=>{const el=document.getElementById('f-'+k);el.addEventListener('blur',()=>{if(el.value)setErr(k,checks[k](el.value));});el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')setErr(k,checks[k](el.value));});});
+document.getElementById('f-tel').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);let o=d;
+  if(d.length>2)o=`(${d.slice(0,2)}) ${d.length>10?d.slice(2,7)+'-'+d.slice(7):d.slice(2,6)+(d.length>6?'-'+d.slice(6):'')}`;e.target.value=o;});
+form.addEventListener('submit',e=>{e.preventDefault();
+  let first=null;
+  Object.keys(checks).forEach(k=>{const el=document.getElementById('f-'+k);if(!setErr(k,checks[k](el.value))&&!first)first=el;});
+  const ok=document.getElementById('f-ok');const okv=ok.checked;document.getElementById('e-ok').textContent=okv?'':'É preciso concordar para enviarmos a confirmação.';ok.setAttribute('aria-invalid',okv?'false':'true');if(!okv&&!first)first=ok;
+  if(first){first.focus();return;}
+  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='Enviando…';
+  setTimeout(()=>{btn.disabled=false;btn.textContent='Solicitar agendamento';
+    const f=new FormData(form);const [y,m,d]=f.get('data').split('-');
+    const rows=[['Nome',f.get('nome')],['Tratamento',f.get('trat')],['Data',`${d}/${m}/${y}`],['Período',f.get('periodo')],['Contato',f.get('tel')]];
+    const dl=document.getElementById('summary');dl.innerHTML='';
+    rows.forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.append(dt,dd);});
+    document.getElementById('formView').hidden=true;const okView=document.getElementById('okView');okView.hidden=false;okView.focus();
+    form.reset();Object.keys(checks).forEach(k=>document.getElementById('f-'+k).removeAttribute('aria-invalid'));
+  },900);
+});
+}
+</script>
+</body>
+</html>
